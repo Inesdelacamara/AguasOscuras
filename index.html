@@ -298,6 +298,21 @@
     #legend:not(.lg-compact) img { width:12px; height:12px; margin-right:5px; vertical-align:-2px; }
     #legend:not(.lg-compact) div { margin-top:2px; }
   }
+  /* Leyenda "Agua de calidad": dos columnas (semáforo | tipo de agua) para ocupar menos espacio */
+  #legend.lg-agua { display:flex !important; align-items:flex-start; gap:22px; text-align:left; }
+  #legend.lg-agua .ag-col { margin:0; }
+  #legend.lg-agua .ag-col > div:not(:last-child) { white-space:nowrap; }
+  #legend.lg-agua .ag-right { max-width:230px; }
+  @media (max-width:640px) {
+    #legend.lg-agua { max-width:calc(100vw - 84px); gap:14px; }
+    #legend.lg-agua .ag-right { max-width:150px; }
+    #legend.lg-agua .ag-col > div { margin-top:2px; }
+  }
+  /* Web: leyenda de calidad más ancha para que no haga falta desplazarse */
+  @media (min-width:641px) {
+    #legend.lg-agua { max-width:min(720px, calc(100vw - 380px)); max-height:none; overflow:visible; gap:28px; }
+    #legend.lg-agua .ag-right { max-width:420px; }
+  }
 </style>
 </head>
 <body class="pk-on">
@@ -695,7 +710,7 @@ function renderEditor() {
 function setTheme(t) { vis("conc", t === "conc"); vis("vol", t === "vol"); vis("circ-ind", t === "circ"); vis("circ-urb", t === "circ"); vis("cal-fill", t === "cal"); if (window.aguaVis) aguaVis(t); if (window.panelSync) panelSync(t); legend(t); }
 document.querySelectorAll("input[name=th]").forEach(r => r.onchange = () => setTheme(r.value));
 function legend(t) {
-  const L = $("#legend"); t = t || (document.querySelector("input[name=th]:checked") || {}).value; L.replaceChildren(); L.className = t === "conc" ? "lg-compact" : "";
+  const L = $("#legend"); t = t || (document.querySelector("input[name=th]:checked") || {}).value; L.replaceChildren(); L.className = t === "conc" ? "lg-compact" : t === "agua" ? "lg-agua" : "";
   if (!t || t === "none") { L.style.display = "none"; return; }
   L.style.display = t === "conc" ? "flex" : "block"; const row = (c, txt, sqr) => L.append(el("div", {}, [el("i", { className:sqr ? "sq" : "", style:`background:${c}` }), document.createTextNode(txt)]));
   if (t === "conc") { L.append(el("b", { textContent:"Uso del agua" })); const cs = Object.entries(S.conc.cats || {}).filter(([n]) => !CONC_HIDE.has(n)); cs.slice(0, 12).forEach(([n, c]) => row(c, n)); if (cs.length > 12) L.append(el("div", { textContent:"+ " + (cs.length - 12) + " usos más" })); if (!cs.length) L.append(el("div", { textContent:"Carga tus concesiones" })); }
@@ -981,9 +996,12 @@ const aguaImg = (shape) => el("img", { src:aguaIcon(shape, "#d9d9d9").toDataURL(
 window.AGUA_LEG = (L, row) => {
   L.append(el("b", { textContent:"Agua de calidad · semáforo" }));
   Object.entries(AGUA_SEM).forEach(([k, [n, c]]) => { if (aguaTot(k)) row(c, n + " (" + aguaTot(k).toLocaleString("es-MX") + ")"); });
-  L.append(el("b", { textContent:"Tipo de agua", style:"margin-top:8px" }));
-  [["sup", "Agua superficial"], ["sub", "Agua subterránea"]].forEach(([t, n]) => L.append(el("div", {}, [aguaImg(t), document.createTextNode(n + " (" + Object.values(aguaCnt[t]).reduce((x, y) => x + y, 0).toLocaleString("es-MX") + ")")])));
-  L.append(el("div", { textContent:"Verde: sin contaminantes señalados. Amarillo y rojo: el detalle está en cada punto. Gris: el archivo no trae semáforo para ese sitio.", style:"color:#5a6d72;margin-top:4px" }));
+  const left = el("div", { className:"ag-col" }); [...L.children].forEach(k => left.append(k));
+  const right = el("div", { className:"ag-col ag-right" });
+  right.append(el("b", { textContent:"Tipo de agua" }));
+  [["sup", "Agua superficial"], ["sub", "Agua subterránea"]].forEach(([t, n]) => right.append(el("div", {}, [aguaImg(t), document.createTextNode(n + " (" + Object.values(aguaCnt[t]).reduce((x, y) => x + y, 0).toLocaleString("es-MX") + ")")])));
+  right.append(el("div", { textContent:"Verde: sin contaminantes señalados. Amarillo y rojo: el detalle está en cada punto. Gris: el archivo no trae semáforo para ese sitio.", style:"color:#5a6d72;margin-top:4px" }));
+  L.replaceChildren(left, right);
 };
 (() => { const box = $("#aguaTipo"), cnt = (t) => AGUA.features.filter(f => f.properties._t === t).length;
   [["all", "Todas"], ["sub", "Subterránea"], ["sup", "Superficial"]].forEach(([v, t]) => {
