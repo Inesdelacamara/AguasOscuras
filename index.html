@@ -267,6 +267,18 @@
   #met th, #met td { text-align:left; vertical-align:top; padding:8px 10px 8px 0; border-bottom:1px solid var(--line); }
   #met th { font:600 12px var(--uf); letter-spacing:.14em; text-transform:uppercase; color:var(--mut); }
   #met .end { display:flex; flex-wrap:wrap; gap:10px; margin-top:34px; }
+  /* ---------- Uso del agua: versión compacta ---------- */
+  #usoList { gap:4px; }
+  #usoList .chk { gap:5px; padding:2px 7px; font-size:12px; line-height:1.35; }
+  #usoList .chk .n { font-size:10.5px; opacity:.6; }
+  #usoList .usw { flex:0 0 8px; width:8px; height:8px; }
+  .usoFoot { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin:6px 0 0; font-size:11.5px; color:var(--mut); }
+  .usoFoot .lnks { margin:0; font-size:11.5px; white-space:nowrap; }
+  #legend.lg-compact { display:flex; flex-wrap:wrap; gap:2px 10px; padding:7px 10px; font-size:11.5px; line-height:1.3; }
+  #legend.lg-compact b { flex:0 0 100%; margin:0 0 1px; font-size:11.5px; }
+  #legend.lg-compact div { white-space:nowrap; }
+  #legend.lg-compact i { width:8px; height:8px; margin-right:4px; vertical-align:0; }
+  @media (pointer:coarse) { #usoList .chk { padding:5px 9px; } }   /* en pantallas táctiles, un poco más de área para tocar */
 </style>
 </head>
 <body class="pk-on">
@@ -294,8 +306,7 @@
   <section class="blk" id="usoBox"><h2>Filtrar por uso</h2>
     <div class="demo" id="usoHint">Cargando concesiones…</div>
     <div id="usoList"></div>
-    <div id="usoCount" style="color:var(--mut);font-size:12px;margin:8px 0 2px"></div>
-    <div class="lnks">Mostrar: <button class="lnk" id="usoAll" type="button">todos</button> · <button class="lnk" id="usoNone" type="button">ninguno</button></div>
+    <div class="usoFoot"><span id="usoCount"></span><span class="lnks"><button class="lnk" id="usoAll" type="button">todos</button> · <button class="lnk" id="usoNone" type="button">ninguno</button></span></div>
   </section>
 
   <section class="blk" id="aguaBox" style="display:none"><h2>Calidad del agua 2025</h2>
@@ -665,10 +676,10 @@ function renderEditor() {
 function setTheme(t) { vis("conc", t === "conc"); vis("vol", t === "vol"); vis("circ-ind", t === "circ"); vis("circ-urb", t === "circ"); vis("cal-fill", t === "cal"); if (window.aguaVis) aguaVis(t); if (window.panelSync) panelSync(t); legend(t); }
 document.querySelectorAll("input[name=th]").forEach(r => r.onchange = () => setTheme(r.value));
 function legend(t) {
-  const L = $("#legend"); t = t || (document.querySelector("input[name=th]:checked") || {}).value; L.replaceChildren();
+  const L = $("#legend"); t = t || (document.querySelector("input[name=th]:checked") || {}).value; L.replaceChildren(); L.className = t === "conc" ? "lg-compact" : "";
   if (!t || t === "none") { L.style.display = "none"; return; }
-  L.style.display = "block"; const row = (c, txt, sqr) => L.append(el("div", {}, [el("i", { className:sqr ? "sq" : "", style:`background:${c}` }), document.createTextNode(txt)]));
-  if (t === "conc") { L.append(el("b", { textContent:"Uso que ampara el título" })); const cs = Object.entries(S.conc.cats || {}).filter(([n]) => !CONC_HIDE.has(n)); cs.slice(0, 12).forEach(([n, c]) => row(c, n + " (" + (CONC_COUNTS[n] || 0) + ")")); if (cs.length > 12) L.append(el("div", { textContent:"+ " + (cs.length - 12) + " usos más" })); if (!cs.length) L.append(el("div", { textContent:"Carga tus concesiones" })); }
+  L.style.display = t === "conc" ? "flex" : "block"; const row = (c, txt, sqr) => L.append(el("div", {}, [el("i", { className:sqr ? "sq" : "", style:`background:${c}` }), document.createTextNode(txt)]));
+  if (t === "conc") { L.append(el("b", { textContent:"Uso del agua" })); const cs = Object.entries(S.conc.cats || {}).filter(([n]) => !CONC_HIDE.has(n)); cs.slice(0, 12).forEach(([n, c]) => row(c, n)); if (cs.length > 12) L.append(el("div", { textContent:"+ " + (cs.length - 12) + " usos más" })); if (!cs.length) L.append(el("div", { textContent:"Carga tus concesiones" })); }
   if (t === "vol") {
     const vis = Object.keys(S.conc.cats || {}).filter(n => !CONC_HIDE.has(n)), fv = $("#fVol").value, R = S.vol.r, rmin = S.vol.rmin;
     const fmt = (v) => v >= 100 ? Math.round(v).toLocaleString("es-MX") : v.toLocaleString("es-MX", { maximumFractionDigits:2 }), nice = (v) => Number(v.toPrecision(2));
@@ -882,7 +893,7 @@ function applyUsoFilter() {
 function usoSummary() {
   const names = Object.keys(S.conc.cats || {}); let shown = 0, all = 0;
   names.forEach(n => { const c = CONC_COUNTS[n] || 0; all += c; if (!CONC_HIDE.has(n)) shown += c; });
-  $("#usoCount").textContent = names.length ? "Mostrando " + shown.toLocaleString("es-MX") + " de " + all.toLocaleString("es-MX") + " puntos" : "";
+  $("#usoCount").textContent = names.length ? shown.toLocaleString("es-MX") + " de " + all.toLocaleString("es-MX") + " puntos" : "";
 }
 function buildUsoFilter() {
   const box = $("#usoList"), names = Object.keys(S.conc.cats || {});
@@ -892,7 +903,7 @@ function buildUsoFilter() {
     const cb = el("input", { type:"checkbox", checked:!CONC_HIDE.has(n) });
     cb.onchange = () => { if (cb.checked) CONC_HIDE.delete(n); else CONC_HIDE.add(n); applyUsoFilter(); legend(); usoSummary(); };
     const sw = el("i", { className:"usw", style:"background:" + S.conc.cats[n] }); sw.dataset.n = n;
-    box.append(el("label", { className:"chk" }, [cb, sw, document.createTextNode(n + " (" + (CONC_COUNTS[n] || 0).toLocaleString("es-MX") + ")")]));
+    box.append(el("label", { className:"chk" }, [cb, sw, document.createTextNode(n), el("span", { className:"n", textContent:(CONC_COUNTS[n] || 0).toLocaleString("es-MX") })]));
   });
   applyUsoFilter(); usoSummary();
 }
