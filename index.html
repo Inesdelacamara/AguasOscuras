@@ -179,19 +179,21 @@
   #usoList .chk:has(input:focus-visible), #aguaSem .chk:has(input:focus-visible) { outline:2px solid var(--acc); }
   #aguaBox .seg { margin-bottom:8px; }
 
-  /* Botón «← Inicio» (solo en el mapa) */
-  #tabs { position:fixed; top:calc(10px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%); z-index:8; filter:drop-shadow(0 2px 4px rgba(0,0,0,.3)); }
-  #tabs button { font:500 13px var(--uf); letter-spacing:.05em; border:0; padding:8px 22px; min-height:36px; background:var(--ink); color:var(--pan); cursor:pointer;
+  /* Navegación: «Inicio» y «Texto de Metodologías» (no aparece en la portada) */
+  #tabs { position:fixed; top:calc(10px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%); z-index:8; display:flex; gap:4px; filter:drop-shadow(0 2px 4px rgba(0,0,0,.3)); }
+  #tabs button { font:500 13px var(--uf); letter-spacing:.04em; border:0; padding:8px 20px; min-height:36px; background:var(--ink); color:var(--pan); cursor:pointer; white-space:nowrap;
     clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%); }
   #tabs button:hover { background:var(--acc); }
-  body.pk-on #tabs { display:none; }
-  body.pk-on #map { visibility:hidden; }
-  body.pk-on #panel, body.pk-on #toggle, body.pk-on #legend { display:none !important; }
-  @media (min-width:641px) { #tabs { left:calc(50% + 160px); } }
-  @media (min-width:641px) and (max-width:820px) { #tabs { top:calc(54px + env(safe-area-inset-top)); } }
-  @media (max-width:640px) { #legend { top:calc(54px + env(safe-area-inset-top)); } }
+  body.pk-on #tabs, body.met-on #tabs [data-v="met"] { display:none; }
+  body.pk-on #map, body.met-on #map { visibility:hidden; }
+  body.pk-on #panel, body.pk-on #toggle, body.pk-on #legend, body.met-on #panel, body.met-on #toggle, body.met-on #legend { display:none !important; }
+  @media (min-width:641px) { #tabs { left:calc(50% + 160px); } body.met-on #tabs { left:50%; } }
+  @media (min-width:641px) and (max-width:1000px) { body:not(.pk-on):not(.met-on) #tabs { top:calc(54px + env(safe-area-inset-top)); } }
+  @media (max-width:640px) { #legend { top:calc(54px + env(safe-area-inset-top)); } #tabs button { padding:8px 14px; font-size:12.5px; } }
+  @media (max-width:480px) { #tabs .lg { display:none; } }
+  .lnk-big { font-size:15px; margin:0 0 14px; align-self:flex-start; text-align:left; }
   @keyframes pkin { from { opacity:0; } to { opacity:1; } }
-  body:not(.pk-on) #panel, body:not(.pk-on) #tabs { animation:pkin .45s ease; }
+  body:not(.pk-on):not(.met-on) #panel { animation:pkin .45s ease; }
 
   /* ======== Portada: círculos empaquetados ======== */
   #pk { display:none; position:fixed; inset:0; z-index:2; background:var(--pkbg,#f3ecd9); color:var(--ink); font-family:var(--uf); }
@@ -231,17 +233,40 @@
   #pkSvg .pkgl { font-family:var(--uf); font-weight:600; letter-spacing:.22em; fill:var(--ink); pointer-events:none; }
   #pkSvg .leaf { cursor:pointer; } #pkSvg .leaf:hover circle { stroke-width:2.5; }
   @media (max-width:760px) {
-    body.pk-on #pk { display:block; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
+    body.pk-on #pk { display:flex; flex-direction:column; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
+    #pkHead, #pkMain, #pkBody { flex:none; }
+    #pkHead { order:1; } #pkMain { order:2; } #pkBody { order:3; }
     #pkIntro { display:contents; }
     #pkHead { padding:calc(22px + env(safe-area-inset-top)) 20px 0; background:var(--pan); }
     .eyebrow { font-size:11px; }
     #pk h1 { font-size:34px; margin:8px 0 8px; }
     .lede { font-size:14px; margin:8px 0 10px; }
-    #pkMain { height:56vh; height:56dvh; min-height:340px; width:100%; }
-    #pkBody { padding:14px 20px 110px; background:var(--pan); }
+    #pkMain { height:clamp(500px,150vw,76vh); height:clamp(500px,150vw,76dvh); width:100%; background:var(--pan); }
+    #pkBody { padding:6px 20px 120px; background:var(--pan); }
     #pkBody .cta-note { display:none; }
-    #goMap { position:fixed; left:50%; transform:translateX(-50%); bottom:calc(14px + env(safe-area-inset-bottom)); z-index:6; margin:0; align-self:auto; white-space:nowrap; }
+    .ctabar { position:fixed; left:0; right:0; bottom:0; z-index:6; display:flex; justify-content:center; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:var(--pan); border-top:1px solid var(--line); }
+    #goMap { margin:0; align-self:auto; white-space:nowrap; }
   }
+  /* ======== Texto de Metodologías ======== */
+  #met { display:none; position:fixed; inset:0; z-index:2; background:var(--pkbg,#f3ecd9); color:var(--ink); font-family:var(--uf); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+  body.met-on #met { display:block; animation:pkin .45s ease; }
+  .metwrap { max-width:760px; margin:0 auto; padding:calc(88px + env(safe-area-inset-top)) 24px 90px; }
+  #met h1 { font:600 clamp(34px,5vw,56px)/1 var(--uf); letter-spacing:.03em; text-transform:uppercase; margin:12px 0 16px; }
+  #met h1 em { font-style:normal; color:var(--acc); }
+  #met .lede { max-width:64ch; }
+  #met section { scroll-margin-top:70px; }
+  #met section::before { content:""; display:block; height:9px; margin:34px 0 12px;
+    background:radial-gradient(circle,var(--pkbg,#f3ecd9) 2.6px,var(--ink) 3px,var(--ink) 3.6px,transparent 4px) left center/9px 9px no-repeat, linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat; }
+  #met h2 { font:600 23px/1.2 var(--uf); margin:0 0 6px; }
+  #met h3 { font:600 12px var(--uf); letter-spacing:.2em; text-transform:uppercase; color:var(--mut); margin:20px 0 4px; }
+  #met p, #met li { font-size:16px; line-height:1.65; max-width:68ch; margin:0 0 8px; }
+  #met ul { padding-left:20px; margin:4px 0 8px; } #met li { margin-bottom:6px; }
+  #met .toc { display:flex; flex-wrap:wrap; gap:6px 18px; margin:6px 0 0; font-size:14px; }
+  #met .tw { overflow-x:auto; margin:10px 0 4px; }
+  #met table { border-collapse:collapse; width:100%; min-width:560px; font-size:14px; line-height:1.45; }
+  #met th, #met td { text-align:left; vertical-align:top; padding:8px 10px 8px 0; border-bottom:1px solid var(--line); }
+  #met th { font:600 12px var(--uf); letter-spacing:.14em; text-transform:uppercase; color:var(--mut); }
+  #met .end { display:flex; flex-wrap:wrap; gap:10px; margin-top:34px; }
 </style>
 </head>
 <body class="pk-on">
@@ -324,19 +349,18 @@
 </div>
 <button id="toggle" title="Mostrar u ocultar opciones">☰ Opciones</button>
 <div id="legend"></div>
-<nav id="tabs"><button id="homeBtn" type="button">← Inicio</button></nav>
+<nav id="tabs" aria-label="Secciones"><button data-v="pk" type="button">Inicio</button><button data-v="met" type="button"><span class="lg">Texto de </span>Metodologías</button></nav>
 <div id="pk">
   <div id="pkIntro">
     <header id="pkHead">
       <div class="eyebrow">Concesiones de agua · Hidalgo y Estado de México</div>
       <h1>Aguas <em>oscuras</em></h1>
-      <p class="lede" id="introText">Cada círculo es un título de concesión del REPDA, registrado entre 1995 y 2026, y su tamaño es el volumen de agua que puede extraer cada año. Aquí se compara el uso industrial con el público urbano.</p>
+      <p class="lede" id="introText">Aguas oscuras es una cartografía crítica de las concesiones de agua en los acuíferos Cuautitlán-Pachuca y Valle del Mezquital. Con datos del REPDA mostramos quién puede extraer agua, cuánta y para qué, porque todo mapa decide qué muestra y qué omite. Compara aquí el uso industrial con el público urbano y explora el mapa para ver las concesiones y la calidad del agua en 2025.</p>
     </header>
     <div id="pkBody">
       <div class="cap">Entidad</div><div class="seg" id="pkEnt"></div>
       <div id="pkSum" aria-live="polite"></div>
-      <p class="cta-note">En el mapa puedes ver dónde están las concesiones y cómo es la calidad del agua en los acuíferos Cuautitlán-Pachuca y Valle del Mezquital.</p>
-      <button class="cta" id="goMap" type="button">Explora más <span aria-hidden="true">→</span></button>
+      <div class="ctabar"><button class="cta" id="goMap" type="button">Explora mapa <span aria-hidden="true">→</span></button></div>
       <details id="pkMore"><summary>Más filtros</summary>
         <div class="cap">Fuente del agua</div><div class="seg" id="pkFuente"></div>
         <div class="cap">Año de registro del título</div>
@@ -344,12 +368,87 @@
         <label class="row"><span>Hasta</span><input type="range" id="pkY1" min="1995" max="2026" step="1" value="2026"><span class="val" id="pkY1v">2026</span></label>
         <button class="b" id="pkReset" type="button">Reiniciar filtros</button>
       </details>
+      <button class="lnk lnk-big" data-v="met" type="button">Texto de Metodologías →</button>
       <div class="foot">Fuente: REPDA. Se muestran los 10 títulos de mayor volumen por uso, entidad y fuente. Los títulos que aparecen en las listas de agua superficial y subterránea se cuentan una sola vez en «Ambas».</div>
     </div>
   </div>
   <main id="pkMain"><svg id="pkSvg" role="img" aria-label="Círculos empaquetados: volumen concesionado por uso industrial y público urbano"></svg>
     <button class="b" id="pkBack" type="button">← Ver ambos usos</button><div id="pkEmpty"></div>
     <div id="pkHint">Toca o haz clic en un grupo para acercarlo y en un círculo para ver sus datos.</div><div id="pkTip" role="tooltip"></div></main>
+</div>
+<div id="met" tabindex="-1">
+ <article class="metwrap">
+  <div class="eyebrow">Aguas oscuras · cómo se hicieron las visualizaciones</div>
+  <h1>Texto de <em>metodologías</em></h1>
+  <p class="lede">Esta página explica de dónde salen los datos, cómo se procesaron y qué decisiones se tomaron para construir los círculos de la portada y las capas del mapa. También señala los límites de cada visualización.</p>
+  <div class="toc"><button class="lnk" data-go="m-resumen">Resumen</button><button class="lnk" data-go="m-circ">Círculos de la portada</button><button class="lnk" data-go="m-conc">Mapa: concesiones</button><button class="lnk" data-go="m-agua">Mapa: calidad del agua</button><button class="lnk" data-go="m-limites">Límites</button><button class="lnk" data-go="m-fuentes">Herramientas y fuentes</button></div>
+
+  <section id="m-resumen"><h2>Resumen</h2>
+   <p>El sitio combina dos tipos de visualización: los círculos de la portada, que comparan el volumen de agua concesionado para uso industrial y público urbano, y un mapa con las concesiones y la calidad del agua en los acuíferos Cuautitlán-Pachuca y Valle del Mezquital.</p>
+   <div class="tw"><table><thead><tr><th>Visualización</th><th>Datos</th><th>Qué se muestra</th></tr></thead><tbody>
+    <tr><td>Círculos de la portada</td><td>REPDA, dos archivos CSV (superficial y subterráneo), Hidalgo y Estado de México, títulos registrados entre 1995 y 2026</td><td>80 registros: los 10 títulos de mayor volumen por entidad, uso y fuente</td></tr>
+    <tr><td>Mapa: concesiones, volumen e industrial vs. público urbano</td><td>Concesiones del REPDA dentro de los dos acuíferos (mapa original del proyecto)</td><td>1,800 de 14,857 registros de Hidalgo y Estado de México, con títulos registrados hasta febrero de 2019</td></tr>
+    <tr><td>Mapa: calidad del agua 2025</td><td>Dos archivos CSV de calidad del agua 2025: 608 sitios subterráneos y 1,043 superficiales en todo el país</td><td>76 sitios que caen dentro de los acuíferos (6 subterráneos y 70 superficiales)</td></tr>
+   </tbody></table></div>
+  </section>
+
+  <section id="m-circ"><h2>Círculos de la portada</h2>
+   <h3>Datos</h3>
+   <p>Se usaron dos archivos del Registro Público de Derechos de Agua (REPDA), uno de aguas superficiales y otro de aguas subterráneas, con títulos de concesión de Hidalgo y Estado de México registrados entre 1995 y 2026. Cada archivo trae 40 registros: los 10 títulos de mayor volumen por entidad y por uso (industrial y público urbano). En total son 80 registros.</p>
+   <h3>Qué mide el tamaño</h3>
+   <p>El área de cada círculo es el «volumen de extracción de aguas nacionales» del título, en metros cúbicos por año. Es el volumen que ampara el título (concesionado), no una medición de lo que realmente se extrae. En la ventana emergente se desglosa cuánto es de agua superficial y cuánto de subterránea.</p>
+   <h3>Cálculo y diseño</h3>
+   <p>Las cifras vienen en formato español (punto para los miles y coma para los decimales) y se convirtieron a números. Los círculos se calculan con el algoritmo de empaquetado circular de D3 (d3.pack): el área es proporcional al volumen y los títulos se agrupan en dos círculos grandes, industrial y público urbano. Al acercar un grupo, el diseño se recalcula solo con los títulos de ese grupo.</p>
+   <h3>Títulos repetidos</h3>
+   <p>Dos títulos, entre ellos el del Sistema de Aguas de la Ciudad de México, aparecen en los dos archivos con el mismo volumen total porque combinan agua superficial y subterránea. En la opción «Ambas», que es la que se muestra al inicio, se cuentan una sola vez. Si se filtra por una sola fuente, esos títulos conservan su volumen total.</p>
+   <h3>Filtros y etiquetas</h3>
+   <ul>
+    <li>El filtro de años usa la fecha de registro del título, no el año en que se extrajo el agua.</li>
+    <li>«Estado de México» corresponde a la entidad que los archivos registran como «México».</li>
+    <li>Para que quepan en los círculos, algunos nombres largos de organismos operadores se abrevian (por ejemplo, «OPD AGUA · NAUCALPAN»). El nombre completo aparece en la ventana emergente.</li>
+    <li>Los porcentajes y la comparación entre usos («reúne X veces…») suman solo los títulos mostrados. No son el total de cada entidad.</li>
+   </ul>
+  </section>
+
+  <section id="m-conc"><h2>Mapa: concesiones</h2>
+   <p>Las vistas «Concesiones», «Volumen de agua» e «Industrial vs. público urbano» usan los registros del mapa original del proyecto: concesiones del REPDA ubicadas dentro de los acuíferos Cuautitlán-Pachuca y Valle del Mezquital. Según la nota del propio mapa, se muestran 1,800 de 14,857 registros de Hidalgo y Estado de México, con títulos registrados hasta febrero de 2019.</p>
+   <p>En «Concesiones» el color indica el uso del título. En «Volumen de agua» el tamaño de los puntos refleja el volumen anual concesionado (m³). El filtro por uso muestra u oculta cada categoría. Estas capas no se recalcularon para esta versión.</p>
+   <p>Este corte es distinto al de los círculos de la portada, que llegan hasta 2026 e incluyen solo los 10 títulos mayores. Por eso las dos visualizaciones no son directamente comparables.</p>
+  </section>
+
+  <section id="m-agua"><h2>Mapa: calidad del agua 2025</h2>
+   <ul>
+    <li><b>Datos.</b> Dos archivos CSV de calidad del agua 2025: 608 sitios de monitoreo de agua subterránea y 1,043 de agua superficial, de todo el país (1,651 en total).</li>
+    <li><b>Semáforo.</b> Cada archivo incluye una clasificación tipo semáforo (verde, amarillo y rojo) y se usó tal cual. Los sitios sin clasificación se muestran como «Sin clasificar». En los datos, los sitios en verde no tienen contaminantes señalados; en amarillo y rojo, una columna indica cuáles son. Los 6 sitios subterráneos dentro de los acuíferos no traen semáforo en el archivo, por eso se ven en gris; cinco de ellos sí listan contaminantes en su ventana.</li>
+    <li><b>Recorte espacial.</b> Se conservaron solo los sitios cuya coordenada cae dentro de los polígonos de los dos acuíferos del mapa (prueba de punto en polígono). De 1,651 sitios quedaron 76: 6 de agua subterránea y 70 de agua superficial. Los dos archivos aportan sitios: de los 608 subterráneos, 12 están en Hidalgo, Estado de México o Ciudad de México y 6 caen dentro de los acuíferos; de los 1,043 superficiales, 127 están en Hidalgo y Estado de México y 70 caen dentro.</li>
+    <li><b>Resultado.</b> 4 en verde, 8 en amarillo, 58 en rojo y 6 sin clasificar.</li>
+    <li><b>Contaminantes.</b> Los códigos de los parámetros (por ejemplo FLUO, ALC o SDT) se reemplazaron por su nombre (fluoruros, alcalinidad, sólidos disueltos totales). Esa traducción se hizo con abreviaturas de uso común y conviene contrastarla con el diccionario de datos de la fuente.</li>
+    <li><b>Símbolos.</b> El color es el semáforo. La forma indica el tipo de agua: gota para agua superficial y triángulo para agua subterránea. Los símbolos verdes se dibujan encima para que no queden tapados.</li>
+   </ul>
+  </section>
+
+  <section id="m-limites"><h2>Límites que conviene tener presentes</h2>
+   <ul>
+    <li>Los círculos muestran los 10 títulos de mayor volumen por grupo, no todas las concesiones.</li>
+    <li>El volumen concesionado no es la extracción real: es lo que el título autoriza.</li>
+    <li>Un sitio de agua superficial (río, presa) dentro del polígono de un acuífero no refleja necesariamente la calidad del agua del acuífero.</li>
+    <li>La ausencia de semáforo no significa buena calidad: significa que la fuente no clasificó el sitio.</li>
+    <li>Cada capa tiene su propio corte temporal: concesiones hasta 2019 en el mapa, títulos de 1995 a 2026 en los círculos y calidad del agua de 2025.</li>
+   </ul>
+  </section>
+
+  <section id="m-fuentes"><h2>Herramientas y fuentes</h2>
+   <h3>Herramientas</h3>
+   <p>Las visualizaciones están en una sola página HTML. Los círculos se dibujan con D3.js y el mapa con MapLibre GL JS. La paleta, el trazo y la tipografía siguen el diseño del mapa.</p>
+   <h3>Fuentes</h3>
+   <ul>
+    <li>Registro Público de Derechos de Agua (REPDA): títulos de concesión superficiales y subterráneos de Hidalgo y Estado de México, 1995–2026 (archivos CSV del proyecto).</li>
+    <li>Calidad del agua subterránea 2025 y calidad del agua superficial 2025 (archivos CSV del proyecto).</li>
+    <li>Mapa original del proyecto: concesiones dentro de los acuíferos y polígonos de los acuíferos Cuautitlán-Pachuca y Valle del Mezquital.</li>
+   </ul>
+  </section>
+  <div class="end"><button class="b" data-v="pk" type="button">← Volver al inicio</button><button class="b" data-v="map" type="button">Explora mapa →</button></div>
+ </article>
 </div>
 <script>if (matchMedia("(max-width:640px)").matches) document.getElementById("panel").classList.add("closed");</script>
 
@@ -839,16 +938,26 @@ function aguaFilter() {
   $("#aguaCount").textContent = "Mostrando " + n.toLocaleString("es-MX") + " de " + AGUA.features.length.toLocaleString("es-MX") + " sitios";
   aguaVis(aguaTheme());
 }
+const AGUA_ICON = 30;
+function aguaIcon(shape, color) {                       // dibuja el símbolo a 2x para pantallas nítidas
+  const k = 2, cv = document.createElement("canvas"); cv.width = cv.height = AGUA_ICON * k;
+  const g = cv.getContext("2d"); g.scale(k, k); g.lineJoin = "round"; g.beginPath();
+  if (shape === "sup") { g.moveTo(15, 3); g.bezierCurveTo(12, 8, 7, 12.5, 7, 19); g.arc(15, 19, 8, Math.PI, 0, true); g.bezierCurveTo(23, 12.5, 18, 8, 15, 3); }   // gota
+  else { g.moveTo(4.5, 6.5); g.lineTo(25.5, 6.5); g.lineTo(15, 26); }                                                                                           // triángulo hacia abajo
+  g.closePath(); g.lineWidth = 4; g.strokeStyle = "#ffffff"; g.stroke(); g.fillStyle = color; g.fill(); g.lineWidth = 1.2; g.strokeStyle = "rgba(28,26,22,.75)"; g.stroke();
+  return cv;
+}
+const aguaImg = (shape) => el("img", { src:aguaIcon(shape, "#d9d9d9").toDataURL(), alt:"", width:16, height:16, style:"margin-right:6px;vertical-align:-3px" });
 window.AGUA_LEG = (L, row) => {
   L.append(el("b", { textContent:"Agua de calidad 2025 · semáforo" }));
   Object.entries(AGUA_SEM).forEach(([k, [n, c]]) => { if (aguaTot(k)) row(c, n + " (" + aguaTot(k).toLocaleString("es-MX") + ")"); });
-  L.append(el("div", { style:"margin-top:6px" }, [el("i", { style:"background:#cfcfcf;border:2px solid #2b2a26;box-sizing:border-box" }), document.createTextNode("Borde oscuro: agua subterránea")]));
-  L.append(el("div", {}, [el("i", { style:"background:#cfcfcf;border:2px solid #fff;box-shadow:0 0 0 1px #9a9a9a;box-sizing:border-box" }), document.createTextNode("Borde blanco: agua superficial")]));
-  L.append(el("div", { textContent:"Verde: sin contaminantes señalados. Amarillo y rojo: el detalle está en cada punto.", style:"color:#5a6d72;margin-top:4px" }));
+  L.append(el("b", { textContent:"Tipo de agua", style:"margin-top:8px" }));
+  [["sup", "Agua superficial"], ["sub", "Agua subterránea"]].forEach(([t, n]) => L.append(el("div", {}, [aguaImg(t), document.createTextNode(n + " (" + Object.values(aguaCnt[t]).reduce((x, y) => x + y, 0).toLocaleString("es-MX") + ")")])));
+  L.append(el("div", { textContent:"Verde: sin contaminantes señalados. Amarillo y rojo: el detalle está en cada punto. Gris: el archivo no trae semáforo para ese sitio.", style:"color:#5a6d72;margin-top:4px" }));
 };
 (() => { const box = $("#aguaTipo"), cnt = (t) => AGUA.features.filter(f => f.properties._t === t).length;
-  [["all", "Todas"], ["sub", "Subterránea (" + cnt("sub") + ")"], ["sup", "Superficial (" + cnt("sup") + ")"]].forEach(([v, t]) => {
-    const b = el("button", { type:"button", textContent:t }); if (v === "all") b.className = "on";
+  [["all", "Todas"], ["sub", "Subterránea"], ["sup", "Superficial"]].forEach(([v, t]) => {
+    const b = el("button", { type:"button" }); if (v === "all") b.className = "on"; else b.append(aguaImg(v)); b.append(document.createTextNode(t));
     b.onclick = () => { aguaOn.sub = v !== "sup"; aguaOn.sup = v !== "sub"; box.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); aguaFilter(); }; box.append(b); }); })();
 Object.entries(AGUA_SEM).forEach(([k, [n, c]]) => {
   const cb = el("input", { type:"checkbox", checked:true }); cb.onchange = () => { cb.checked ? aguaSemOn.add(k) : aguaSemOn.delete(k); aguaFilter(); };
@@ -856,13 +965,11 @@ Object.entries(AGUA_SEM).forEach(([k, [n, c]]) => {
 });
 map.on("load", () => {
   map.addSource("agua", { type:"geojson", data:AGUA });
-  const col = ["match", ["get","_s"], "VERDE", AGUA_SEM.VERDE[1], "AMARILLO", AGUA_SEM.AMARILLO[1], "ROJO", AGUA_SEM.ROJO[1], AGUA_SEM.SIN[1]];
-  const rad = (a, b) => ["interpolate", ["linear"], ["zoom"], 5, a, 11, b];
+  ["sub", "sup"].forEach(t => Object.entries(AGUA_SEM).forEach(([s, [n, c]]) => { const cv = aguaIcon(t, c); map.addImage("agua-" + t + "-" + s, cv.getContext("2d").getImageData(0, 0, cv.width, cv.height), { pixelRatio:2 }); }));
+  const size = ["interpolate", ["linear"], ["zoom"], 5, 0.45, 11, 0.9];
   const sort = ["match", ["get","_s"], "VERDE", 3, "AMARILLO", 2, "ROJO", 1, 0];      // los verdes quedan arriba
-  map.addLayer({ id:"agua-sup", type:"circle", source:"agua", layout:{ visibility:"none", "circle-sort-key":sort },
-    paint:{ "circle-color":col, "circle-radius":rad(3.5, 8), "circle-opacity":0.92, "circle-stroke-color":"#ffffff", "circle-stroke-width":1.2 } });
-  map.addLayer({ id:"agua-sub", type:"circle", source:"agua", layout:{ visibility:"none", "circle-sort-key":sort },
-    paint:{ "circle-color":col, "circle-radius":rad(4, 9), "circle-opacity":0.95, "circle-stroke-color":"#2b2a26", "circle-stroke-width":1.8 } });
+  ["sup", "sub"].forEach(t => map.addLayer({ id:"agua-" + t, type:"symbol", source:"agua",
+    layout:{ visibility:"none", "icon-image":["concat", "agua-" + t + "-", ["get","_s"]], "icon-size":size, "icon-allow-overlap":true, "icon-ignore-placement":true, "symbol-sort-key":sort } }));
   aguaFilter(); legend();
 });
 
@@ -955,9 +1062,22 @@ function pkDraw(animate) {
     svg.on("click", () => { pkHide(true); if (pkS.focus) { pkS.focus = null; pkDraw(true); } });
     root = svg.append("g").attr("class", "pkroot"); ["grps", "lvs", "lbls"].forEach(c => root.append("g").attr("class", c)); root.select("g.lbls").style("pointer-events", "none");
   }
-  const mt = 48, mb = 40, ml = 26, mr = 26, iw = Math.max(50, W - ml - mr), ih = Math.max(50, H - mt - mb), multi = tree.children.length > 1;
+  const mt = 10, mb = W < 700 ? 50 : 40, ml = 22, mr = 22, iw = Math.max(50, W - ml - mr), ih = Math.max(50, H - mt - mb), multi = tree.children.length > 1;
   const h = d3.hierarchy(tree).sum(d => d.v || 0).sort((a, b) => b.value - a.value);
-  d3.pack().size([iw, ih]).padding(n => n.depth === 0 ? (multi ? Math.max(20, Math.min(iw, ih) * .045) : 0) : 3)(h);
+  d3.pack().size([iw, ih]).padding(n => n.depth === 0 ? 0 : 3)(h);
+  { // los grupos se colocan en fila o en columna, la que dé círculos más grandes (en el celular suele ser columna)
+    const gs = h.children || [];
+    if (gs.length) {
+      const L = 30, n = gs.length, D = gs.map(g => 2 * g.r), sumD = D.reduce((a, b) => a + b, 0), maxD = Math.max(...D), gx = 22, gy = L + 12;
+      const sRow = Math.min((iw - gx * (n - 1)) / sumD, (ih - L) / maxD), sCol = Math.min((ih - L - gy * (n - 1)) / sumD, iw / maxD), row = sRow >= sCol, s = Math.max(sRow, sCol);
+      const tot = sumD * s + (row ? gx : gy) * (n - 1); let pos = row ? (iw - tot) / 2 : L + (ih - L - tot) / 2;
+      gs.forEach(g => {
+        const r = g.r * s, c = pos + r, cx = row ? c : iw / 2, cy = row ? L + (ih - L) / 2 : c;
+        g.children.forEach(l => { l.x = cx + (l.x - g.x) * s; l.y = cy + (l.y - g.y) * s; l.r *= s; });
+        g.x = cx; g.y = cy; g.r = r; pos += 2 * r + (row ? gx : gy);
+      });
+    }
+  }
   root.attr("transform", `translate(${ml},${mt})`);
   const T = animate ? 700 : 0, tr = (s) => T ? s.transition().duration(T).ease(d3.easeCubicInOut) : s;
   const groups = h.children || [], leaves = h.leaves(), [hatchOn, skOn] = pkFx();
@@ -1035,18 +1155,26 @@ function pkRecolor() {
 function pkOpen(first) { pkBuild(); pkRecolor(); requestAnimationFrame(() => pkDraw(first)); }
 window.pkRecolor = pkRecolor;
 
-/* ---------- Navegación: portada ⇄ mapa ---------- */
-let viewPushed = false;
+/* ---------- Navegación: Inicio · Mapa · Texto de Metodologías ---------- */
+const VIEW_HASH = { pk:"", map:"#mapa", met:"#metodologia" };
+const hashView = () => location.hash === "#mapa" ? "map" : location.hash === "#metodologia" ? "met" : "pk";
+const viewTabs = () => document.querySelectorAll("#tabs button");
+let curView = null;
 function setView(v, fromPop) {
-  const toMap = v === "map";
-  document.body.classList.toggle("pk-on", !toMap);
-  if (!fromPop && toMap) { try { history.pushState(null, "", "#mapa"); viewPushed = true; } catch (e) {} }
-  if (toMap) { pkHide(true); setTimeout(() => map.resize(), 30); } else pkOpen(false);
+  if (v === curView) return;
+  curView = v;
+  document.body.classList.toggle("pk-on", v === "pk"); document.body.classList.toggle("met-on", v === "met");
+  viewTabs().forEach(b => { const on = b.dataset.v === v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  if (!fromPop) { try { history.pushState(null, "", VIEW_HASH[v] || location.pathname + location.search); } catch (e) {} }
+  pkHide(true);
+  if (v === "map") setTimeout(() => map.resize(), 30); else if (v === "pk") pkOpen(false); else $("#met").scrollTop = 0;
 }
+document.querySelectorAll("#tabs button, #pkBody [data-v]").forEach(b => b.onclick = () => setView(b.dataset.v));
 $("#goMap").onclick = () => setView("map");
-$("#homeBtn").onclick = () => { if (viewPushed) history.back(); else setView("pk"); };
-addEventListener("popstate", () => { const m = location.hash === "#mapa"; if (!m) viewPushed = false; setView(m ? "map" : "pk", true); });
-if (location.hash === "#mapa") setView("map", true); else pkOpen(true);
+document.querySelectorAll("#met .end button").forEach(b => b.onclick = () => setView(b.dataset.v));
+document.querySelectorAll("#met [data-go]").forEach(b => b.onclick = () => document.getElementById(b.dataset.go).scrollIntoView({ behavior:"smooth", block:"start" }));
+addEventListener("popstate", () => setView(hashView(), true));
+(() => { const v = hashView(); if (v === "pk") { curView = "pk"; pkOpen(true); } else setView(v, true); })();
 </script>
 </body>
 </html>
