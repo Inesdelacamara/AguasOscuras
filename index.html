@@ -290,6 +290,14 @@
     /* Botón Opciones más pequeño en móvil */
     #toggle, #panel.closed + #toggle { padding:4px 14px; font-size:11.5px; line-height:1.2; min-height:0; }
   }
+  /* Leyendas "Volumen concesionado" y "Agua de calidad": más pequeñas en móvil */
+  @media (max-width:640px) {
+    #legend:not(.lg-compact) { max-width:min(200px, 56vw); padding:6px 9px; font-size:10.5px; line-height:1.25; }
+    #legend:not(.lg-compact) b { margin-bottom:3px; font-size:10.5px; }
+    #legend:not(.lg-compact) i { width:9px; height:9px; margin-right:5px; vertical-align:-1px; }
+    #legend:not(.lg-compact) img { width:12px; height:12px; margin-right:5px; vertical-align:-2px; }
+    #legend:not(.lg-compact) div { margin-top:2px; }
+  }
 </style>
 </head>
 <body class="pk-on">
@@ -327,7 +335,7 @@
   </section>
   <details id="aboutBox"><summary>Sobre los datos</summary>
     <div class="demo">Concesiones registradas hasta febrero de 2019. Se muestran 1,800 de 14,857 registros de Hidalgo y Estado de México: solo los que caen dentro de los acuíferos Cuautitlán-Pachuca y Valle del Mezquital.</div>
-    <div class="demo">Calidad del agua: 76 sitios de monitoreo dentro de los acuíferos (6 de agua subterránea y 70 de superficial). Verde: sin contaminantes señalados. Amarillo y rojo: el detalle está en cada punto.</div>
+    <div class="demo">Calidad del agua: 76 sitios de monitoreo dentro de los acuíferos (6 de agua subterránea y 70 de superficial), con datos de 2025. Verde: sin contaminantes señalados. Amarillo y rojo: el detalle está en cada punto.</div>
   </details>
 
   <details class="pub-hide" open><summary>Editor de estilo</summary>
@@ -971,7 +979,7 @@ function aguaIcon(shape, color) {                       // dibuja el símbolo a 
 }
 const aguaImg = (shape) => el("img", { src:aguaIcon(shape, "#d9d9d9").toDataURL(), alt:"", width:16, height:16, style:"margin-right:6px;vertical-align:-3px" });
 window.AGUA_LEG = (L, row) => {
-  L.append(el("b", { textContent:"Agua de calidad 2025 · semáforo" }));
+  L.append(el("b", { textContent:"Agua de calidad · semáforo" }));
   Object.entries(AGUA_SEM).forEach(([k, [n, c]]) => { if (aguaTot(k)) row(c, n + " (" + aguaTot(k).toLocaleString("es-MX") + ")"); });
   L.append(el("b", { textContent:"Tipo de agua", style:"margin-top:8px" }));
   [["sup", "Agua superficial"], ["sub", "Agua subterránea"]].forEach(([t, n]) => L.append(el("div", {}, [aguaImg(t), document.createTextNode(n + " (" + Object.values(aguaCnt[t]).reduce((x, y) => x + y, 0).toLocaleString("es-MX") + ")")])));
