@@ -279,6 +279,17 @@
   #legend.lg-compact div { white-space:nowrap; }
   #legend.lg-compact i { width:8px; height:8px; margin-right:4px; vertical-align:0; }
   @media (pointer:coarse) { #usoList .chk { padding:5px 9px; } }   /* en pantallas táctiles, un poco más de área para tocar */
+  /* ---------- Leyenda "Uso del agua": ordenada y alineada a la izquierda ---------- */
+  #legend.lg-compact { display:grid !important; grid-template-columns:repeat(2, max-content); justify-content:start; justify-items:start; text-align:left; gap:4px 18px; padding:9px 12px; }
+  #legend.lg-compact b { grid-column:1 / -1; justify-self:start; margin:0 0 3px; text-align:left; }
+  #legend.lg-compact div { display:flex; align-items:center; text-align:left; white-space:nowrap; }
+  #legend.lg-compact div:last-child:nth-child(even) { grid-column:1 / -1; }
+  #legend.lg-compact i { flex:0 0 auto; margin-right:6px; vertical-align:0; }
+  @media (max-width:640px) {
+    #legend.lg-compact { max-width:none; gap:3px 14px; padding:7px 10px; font-size:11.5px; }
+    /* Botón Opciones más pequeño en móvil */
+    #toggle, #panel.closed + #toggle { padding:4px 14px; font-size:11.5px; line-height:1.2; min-height:0; }
+  }
 </style>
 </head>
 <body class="pk-on">
@@ -296,7 +307,7 @@
       <label class="vbtn"><input type="radio" name="th" value="conc" checked><span>Concesiones</span></label>
       <label class="vbtn"><input type="radio" name="th" value="vol"><span>Volumen de agua</span></label>
       <label class="vbtn"><input type="radio" name="th" value="circ"><span>Industrial vs. público urbano</span></label>
-      <label class="vbtn"><input type="radio" name="th" value="agua"><span>Calidad del agua 2025</span></label>
+      <label class="vbtn"><input type="radio" name="th" value="agua"><span>Calidad del agua</span></label>
       <label class="pub-hide"><input type="radio" name="th" value="none"> Ninguna</label>
       <label class="pub-hide"><input type="radio" name="th" value="cal"> Calidad (polígonos)</label>
     </div>
@@ -309,14 +320,14 @@
     <div class="usoFoot"><span id="usoCount"></span><span class="lnks"><button class="lnk" id="usoAll" type="button">todos</button> · <button class="lnk" id="usoNone" type="button">ninguno</button></span></div>
   </section>
 
-  <section class="blk" id="aguaBox" style="display:none"><h2>Calidad del agua 2025</h2>
+  <section class="blk" id="aguaBox" style="display:none"><h2>Calidad del agua</h2>
     <div class="cap">Tipo de agua</div><div class="seg" id="aguaTipo"></div>
     <div class="cap">Semáforo</div><div id="aguaSem"></div>
     <div id="aguaCount" style="color:var(--mut);font-size:12px;margin:8px 0 2px"></div>
   </section>
   <details id="aboutBox"><summary>Sobre los datos</summary>
     <div class="demo">Concesiones registradas hasta febrero de 2019. Se muestran 1,800 de 14,857 registros de Hidalgo y Estado de México: solo los que caen dentro de los acuíferos Cuautitlán-Pachuca y Valle del Mezquital.</div>
-    <div class="demo">Calidad del agua 2025: 76 sitios de monitoreo dentro de los acuíferos (6 de agua subterránea y 70 de superficial). Verde: sin contaminantes señalados. Amarillo y rojo: el detalle está en cada punto.</div>
+    <div class="demo">Calidad del agua: 76 sitios de monitoreo dentro de los acuíferos (6 de agua subterránea y 70 de superficial). Verde: sin contaminantes señalados. Amarillo y rojo: el detalle está en cada punto.</div>
   </details>
 
   <details class="pub-hide" open><summary>Editor de estilo</summary>
@@ -366,7 +377,7 @@
     <header id="pkHead">
       <div class="eyebrow">Concesiones de agua · Hidalgo y Estado de México</div>
       <h1>Aguas <em>oscuras</em></h1>
-      <p class="lede" id="introText">Aguas oscuras es una cartografía crítica de las concesiones de agua en los acuíferos Cuautitlán-Pachuca y Valle del Mezquital. Con datos del REPDA mostramos quién puede extraer agua, cuánta y para qué, porque todo mapa decide qué muestra y qué omite. Compara aquí el uso industrial con el público urbano y explora el mapa para ver las concesiones y la calidad del agua en 2025.</p>
+      <p class="lede" id="introText">Aguas oscuras es una cartografía crítica de las concesiones de agua en los acuíferos Cuautitlán-Pachuca y Valle del Mezquital. Con datos del REPDA mostramos quién puede extraer agua, cuánta y para qué, porque todo mapa decide qué muestra y qué omite. Aquí comparamos el uso industrial con el público urbano en los diez títulos de mayor volumen por uso, entidad y fuente, registrados entre 1995 y 2026. Explora el mapa para ver las concesiones y la calidad del agua.</p>
     </header>
     <div id="pkBody">
       <div class="cap">Entidad</div><div class="seg" id="pkEnt"></div>
