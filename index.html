@@ -207,6 +207,7 @@
   #pkHead::after { content:""; display:block; height:9px; margin:2px 0 6px;
     background:radial-gradient(circle,var(--pan) 2.6px,var(--ink) 3px,var(--ink) 3.6px,transparent 4px) left center/9px 9px no-repeat, linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat; }
   .lede { font:400 16px/1.55 var(--uf); margin:10px 0 14px; }
+  #pkNote { margin:0 0 12px; font-weight:600; } #pkNote:empty { display:none; }
   .cta-note { font-size:13.5px; line-height:1.5; color:var(--mut); margin:10px 0 12px; }
   .cta { font:600 16px var(--uf); letter-spacing:.04em; border:0; cursor:pointer; color:var(--pan); background:var(--acc); padding:15px 36px 15px 40px;
     clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%); align-self:flex-start; margin:0 0 16px; }
@@ -323,6 +324,12 @@
   <div class="sub">Acuíferos Cuautitlán-Pachuca y Valle del Mezquital</div>
   <div class="themes pub-hide" id="themes"></div>
 
+  <section class="blk" id="aboutBox"><h2>Sobre los datos</h2>
+    <div class="demo">Concesiones registradas hasta febrero de 2019. Se muestran 1,800 de 14,857 registros de Hidalgo y Estado de México: solo los que caen dentro de los acuíferos Cuautitlán-Pachuca y Valle del Mezquital. Los datos provienen de Agua para Todos, que publica las concesiones ya georreferenciadas; el REPDA no incluye coordenadas.</div>
+    <div class="demo">Calidad del agua: 76 sitios de monitoreo dentro de los acuíferos (6 de agua subterránea y 70 de superficial), con datos de 2025. Verde: sin contaminantes señalados. Amarillo y rojo: el detalle está en cada punto.</div>
+  </section>
+
+
   <details class="pub-hide" open><summary>Capas base</summary><div id="baseLayers"></div></details>
 
   <section class="blk" id="viewBox"><h2>¿Qué quieres ver?</h2>
@@ -348,10 +355,6 @@
     <div class="cap">Semáforo</div><div id="aguaSem"></div>
     <div id="aguaCount" style="color:var(--mut);font-size:12px;margin:8px 0 2px"></div>
   </section>
-  <details id="aboutBox"><summary>Sobre los datos</summary>
-    <div class="demo">Concesiones registradas hasta febrero de 2019. Se muestran 1,800 de 14,857 registros de Hidalgo y Estado de México: solo los que caen dentro de los acuíferos Cuautitlán-Pachuca y Valle del Mezquital.</div>
-    <div class="demo">Calidad del agua: 76 sitios de monitoreo dentro de los acuíferos (6 de agua subterránea y 70 de superficial), con datos de 2025. Verde: sin contaminantes señalados. Amarillo y rojo: el detalle está en cada punto.</div>
-  </details>
 
   <details class="pub-hide" open><summary>Editor de estilo</summary>
     <label class="row"><span>Capa</span><select id="edSel"></select></label>
@@ -400,7 +403,8 @@
     <header id="pkHead">
       <div class="eyebrow">Concesiones de agua · Hidalgo y Estado de México</div>
       <h1>Aguas <em>oscuras</em></h1>
-      <p class="lede" id="introText">Aguas oscuras es una cartografía crítica de las concesiones de agua en los acuíferos Cuautitlán-Pachuca y Valle del Mezquital. Con datos del REPDA mostramos quién puede extraer agua, cuánta y para qué, porque todo mapa decide qué muestra y qué omite. Aquí comparamos el uso industrial con el público urbano en los diez títulos de mayor volumen por uso, entidad y fuente, registrados entre 1995 y 2026. Explora el mapa para ver las concesiones y la calidad del agua.</p>
+      <p class="lede" id="introText">Aguas oscuras es una cartografía crítica de las concesiones de agua en los acuíferos Cuautitlán-Pachuca y Valle del Mezquital. Con datos del REPDA mostramos quién puede extraer agua, cuánta y para qué, porque todo mapa decide qué muestra y qué omite. Aquí comparamos el uso industrial con el público urbano en los títulos de mayor volumen por uso, entidad y fuente, registrados entre 1995 y 2026. Explora el mapa para ver las concesiones y la calidad del agua.</p>
+      <div class="demo" id="pkNote" aria-live="polite"></div>
     </header>
     <div id="pkBody">
       <div class="cap">Entidad</div><div class="seg" id="pkEnt"></div>
@@ -414,7 +418,7 @@
         <button class="b" id="pkReset" type="button">Reiniciar filtros</button>
       </details>
       <button class="lnk lnk-big" data-v="met" type="button">Texto de Metodologías →</button>
-      <div class="foot">Fuente: REPDA. Se muestran los 10 títulos de mayor volumen por uso, entidad y fuente. Los títulos que aparecen en las listas de agua superficial y subterránea se cuentan una sola vez en «Ambas».</div>
+      <div class="foot">Fuente: REPDA. Se muestran los títulos de mayor volumen por uso, entidad y fuente. Los títulos que aparecen en las listas de agua superficial y subterránea se cuentan una sola vez en «Ambas».</div>
     </div>
   </div>
   <main id="pkMain"><svg id="pkSvg" role="img" aria-label="Círculos empaquetados: volumen concesionado por uso industrial y público urbano"></svg>
@@ -431,15 +435,15 @@
   <section id="m-resumen"><h2>Resumen</h2>
    <p>El sitio combina dos tipos de visualización: los círculos de la portada, que comparan el volumen de agua concesionado para uso industrial y público urbano, y un mapa con las concesiones y la calidad del agua en los acuíferos Cuautitlán-Pachuca y Valle del Mezquital.</p>
    <div class="tw"><table><thead><tr><th>Visualización</th><th>Datos</th><th>Qué se muestra</th></tr></thead><tbody>
-    <tr><td>Círculos de la portada</td><td>REPDA, dos archivos CSV (superficial y subterráneo), Hidalgo y Estado de México, títulos registrados entre 1995 y 2026</td><td>80 registros: los 10 títulos de mayor volumen por entidad, uso y fuente</td></tr>
-    <tr><td>Mapa: concesiones, volumen e industrial vs. público urbano</td><td>Concesiones del REPDA dentro de los dos acuíferos (mapa original del proyecto)</td><td>1,800 de 14,857 registros de Hidalgo y Estado de México, con títulos registrados hasta febrero de 2019</td></tr>
+    <tr><td>Círculos de la portada</td><td>REPDA, dos archivos CSV (superficial y subterráneo), Hidalgo y Estado de México, títulos registrados entre 1995 y 2026</td><td>80 registros: los títulos de mayor volumen por entidad, uso y fuente</td></tr>
+    <tr><td>Mapa: concesiones, volumen e industrial vs. público urbano</td><td>Concesiones del REPDA dentro de los dos acuíferos (mapa original del proyecto), con coordenadas de Agua para Todos</td><td>1,800 de 14,857 registros de Hidalgo y Estado de México, con títulos registrados hasta febrero de 2019</td></tr>
     <tr><td>Mapa: calidad del agua 2025</td><td>Dos archivos CSV de calidad del agua 2025: 608 sitios subterráneos y 1,043 superficiales en todo el país</td><td>76 sitios que caen dentro de los acuíferos (6 subterráneos y 70 superficiales)</td></tr>
    </tbody></table></div>
   </section>
 
   <section id="m-circ"><h2>Círculos de la portada</h2>
    <h3>Datos</h3>
-   <p>Se usaron dos archivos del Registro Público de Derechos de Agua (REPDA), uno de aguas superficiales y otro de aguas subterráneas, con títulos de concesión de Hidalgo y Estado de México registrados entre 1995 y 2026. Cada archivo trae 40 registros: los 10 títulos de mayor volumen por entidad y por uso (industrial y público urbano). En total son 80 registros.</p>
+   <p>Se usaron dos archivos del Registro Público de Derechos de Agua (REPDA), uno de aguas superficiales y otro de aguas subterráneas, con títulos de concesión de Hidalgo y Estado de México registrados entre 1995 y 2026. Cada archivo trae 40 registros: los títulos de mayor volumen por entidad y por uso (industrial y público urbano). En total son 80 registros.</p>
    <h3>Qué mide el tamaño</h3>
    <p>El área de cada círculo es el «volumen de extracción de aguas nacionales» del título, en metros cúbicos por año. Es el volumen que ampara el título (concesionado), no una medición de lo que realmente se extrae. En la ventana emergente se desglosa cuánto es de agua superficial y cuánto de subterránea.</p>
    <h3>Cálculo y diseño</h3>
@@ -457,8 +461,9 @@
 
   <section id="m-conc"><h2>Mapa: concesiones</h2>
    <p>Las vistas «Concesiones», «Volumen de agua» e «Industrial vs. público urbano» usan los registros del mapa original del proyecto: concesiones del REPDA ubicadas dentro de los acuíferos Cuautitlán-Pachuca y Valle del Mezquital. Según la nota del propio mapa, se muestran 1,800 de 14,857 registros de Hidalgo y Estado de México, con títulos registrados hasta febrero de 2019.</p>
+   <p>Los registros y sus coordenadas provienen de <a href="http://datos.aguaparatodos.org.mx/concesiones/" target="_blank" rel="noopener">Agua para Todos</a>. Se usaron porque ya traen las coordenadas listas; las descargas del REPDA no las incluyen.</p>
    <p>En «Concesiones» el color indica el uso del título. En «Volumen de agua» el tamaño de los puntos refleja el volumen anual concesionado (m³). El filtro por uso muestra u oculta cada categoría. Estas capas no se recalcularon para esta versión.</p>
-   <p>Este corte es distinto al de los círculos de la portada, que llegan hasta 2026 e incluyen solo los 10 títulos mayores. Por eso las dos visualizaciones no son directamente comparables.</p>
+   <p>Este corte es distinto al de los círculos de la portada, que llegan hasta 2026 e incluyen solo los títulos de mayor volumen. Por eso las dos visualizaciones no son directamente comparables.</p>
   </section>
 
   <section id="m-agua"><h2>Mapa: calidad del agua 2025</h2>
@@ -474,7 +479,7 @@
 
   <section id="m-limites"><h2>Límites que conviene tener presentes</h2>
    <ul>
-    <li>Los círculos muestran los 10 títulos de mayor volumen por grupo, no todas las concesiones.</li>
+    <li>Los círculos muestran los títulos de mayor volumen por grupo, no todas las concesiones.</li>
     <li>El volumen concesionado no es la extracción real: es lo que el título autoriza.</li>
     <li>Un sitio de agua superficial (río, presa) dentro del polígono de un acuífero no refleja necesariamente la calidad del agua del acuífero.</li>
     <li>La ausencia de semáforo no significa buena calidad: significa que la fuente no clasificó el sitio.</li>
@@ -488,6 +493,7 @@
    <h3>Fuentes</h3>
    <ul>
     <li>Registro Público de Derechos de Agua (REPDA): títulos de concesión superficiales y subterráneos de Hidalgo y Estado de México, 1995–2026 (archivos CSV del proyecto).</li>
+    <li>Agua para Todos, base de concesiones con coordenadas: <a href="http://datos.aguaparatodos.org.mx/concesiones/" target="_blank" rel="noopener">datos.aguaparatodos.org.mx/concesiones</a>. Se usó porque el REPDA no entrega coordenadas.</li>
     <li>Calidad del agua subterránea 2025 y calidad del agua superficial 2025 (archivos CSV del proyecto).</li>
     <li>Mapa original del proyecto: concesiones dentro de los acuíferos y polígonos de los acuíferos Cuautitlán-Pachuca y Valle del Mezquital.</li>
    </ul>
@@ -1062,12 +1068,13 @@ const pkTree = (rows, focus) => ({ children:["I", "P"].filter(u => !focus || u =
 function pkSummary(rows) {
   const box = $("#pkSum"), tot = { I:0, P:0 }, n = { I:0, P:0 }; rows.forEach(r => { tot[r.u] += r.v; n[r.u]++; });
   box.replaceChildren(); const all = tot.I + tot.P;
+  $("#pkNote").replaceChildren();
   if (!all) return box.append(el("div", { className:"demo", textContent:"No hay títulos con estos filtros." }));
   ["I", "P"].forEach(u => box.append(el("div", { className:"pkrow" }, [el("i", { className:"usw", style:"background:" + pkCol(u) }), el("b", { textContent:PK_USO[u] }),
     el("span", { className:"n", textContent:n[u] + (n[u] === 1 ? " título" : " títulos") })]), el("div", { className:"pkvol", textContent:pkNum(tot[u]) + " m³/año · " + pkNum(tot[u] / all * 100, 1) + " %" })));
   box.append(el("div", { className:"pkbar" }, ["I", "P"].map(u => el("span", { style:`width:${tot[u] / all * 100}%;background:${pkCol(u)}` }))));
   if (tot.I > 0 && tot.P > 0) { const big = tot.P >= tot.I ? "P" : "I", sm = big === "P" ? "I" : "P", q = tot[big] / tot[sm];
-    box.append(el("div", { className:"demo", textContent:`El uso ${PK_LOW[big]} reúne ${q >= 10 ? pkNum(q) : pkNum(q, 1)} veces el volumen del uso ${PK_LOW[sm]} entre los títulos mostrados.` })); }
+    $("#pkNote").append(el("div", { textContent:`El uso ${PK_LOW[big]} reúne ${q >= 10 ? pkNum(q) : pkNum(q, 1)} veces el volumen del uso ${PK_LOW[sm]} entre los títulos mostrados.` })); }
 }
 
 function pkWrap(text, maxChars, maxLines) {
