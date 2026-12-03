@@ -207,6 +207,8 @@
   #pkHead::after { content:""; display:block; height:9px; margin:2px 0 6px;
     background:radial-gradient(circle,var(--pan) 2.6px,var(--ink) 3px,var(--ink) 3.6px,transparent 4px) left center/9px 9px no-repeat, linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat; }
   .lede { font:400 16px/1.55 var(--uf); margin:10px 0 14px; }
+  .byline { font-size:12px; color:var(--mut); margin:2px 0 8px; }
+  #panel .byline { padding:0 16px 4px; }
   #pkNote { margin:0 0 12px; font-weight:600; } #pkNote:empty { display:none; }
   .cta-note { font-size:13.5px; line-height:1.5; color:var(--mut); margin:10px 0 12px; }
   .cta { font:600 16px var(--uf); letter-spacing:.04em; border:0; cursor:pointer; color:var(--pan); background:var(--acc); padding:15px 36px 15px 40px;
@@ -321,11 +323,12 @@
 <div id="grain"></div>
 <div id="panel">
   <h1>AGUAS OSCURAS</h1>
+  <div class="byline">Ines De la Cámara Campuzano, Daniel Alejandro Alcaraz Solis</div>
   <div class="sub">Acuíferos Cuautitlán-Pachuca y Valle del Mezquital</div>
   <div class="themes pub-hide" id="themes"></div>
 
   <section class="blk" id="aboutBox"><h2>Sobre los datos</h2>
-    <div class="demo">Concesiones registradas hasta febrero de 2019. Se muestran 1,800 de 14,857 registros de Hidalgo y Estado de México: solo los que caen dentro de los acuíferos Cuautitlán-Pachuca y Valle del Mezquital. Los datos provienen de Agua para Todos, que publica las concesiones ya georreferenciadas; el REPDA no incluye coordenadas.</div>
+    <div class="demo">Concesiones registradas hasta febrero de 2019. Se muestran 1,800 de 14,857 registros de Hidalgo y Estado de México: solo los que caen dentro de los acuíferos Cuautitlán-Pachuca y Valle del Mezquital. Los datos provienen de Agua para Todos, una organización que publica las concesiones ya georreferenciadas; el REPDA no incluye coordenadas.</div>
     <div class="demo">Calidad del agua: 76 sitios de monitoreo dentro de los acuíferos (6 de agua subterránea y 70 de superficial), con datos de 2025. Verde: sin contaminantes señalados. Amarillo y rojo: el detalle está en cada punto.</div>
   </section>
 
@@ -403,6 +406,7 @@
     <header id="pkHead">
       <div class="eyebrow">Concesiones de agua · Hidalgo y Estado de México</div>
       <h1>Aguas <em>oscuras</em></h1>
+      <div class="byline">Ines De la Cámara Campuzano, Daniel Alejandro Alcaraz Solis</div>
       <p class="lede" id="introText">Aguas oscuras es una cartografía crítica de las concesiones de agua en los acuíferos Cuautitlán-Pachuca y Valle del Mezquital. Con datos del REPDA mostramos quién puede extraer agua, cuánta y para qué, porque todo mapa decide qué muestra y qué omite. Aquí comparamos el uso industrial con el público urbano en los títulos de mayor volumen por uso, entidad y fuente, registrados entre 1995 y 2026. Explora el mapa para ver las concesiones y la calidad del agua.</p>
       <div class="demo" id="pkNote" aria-live="polite"></div>
     </header>
@@ -410,13 +414,13 @@
       <div class="cap">Entidad</div><div class="seg" id="pkEnt"></div>
       <div id="pkSum" aria-live="polite"></div>
       <div class="ctabar"><button class="cta" id="goMap" type="button">Explora mapa <span aria-hidden="true">→</span></button></div>
-      <details id="pkMore"><summary>Más filtros</summary>
-        <div class="cap">Fuente del agua</div><div class="seg" id="pkFuente"></div>
+      <div class="cap">Fuente del agua</div><div class="seg" id="pkFuente"></div>
+      <div id="pkMore">
         <div class="cap">Año de registro del título</div>
         <label class="row"><span>Desde</span><input type="range" id="pkY0" min="1995" max="2026" step="1" value="1995"><span class="val" id="pkY0v">1995</span></label>
         <label class="row"><span>Hasta</span><input type="range" id="pkY1" min="1995" max="2026" step="1" value="2026"><span class="val" id="pkY1v">2026</span></label>
         <button class="b" id="pkReset" type="button">Reiniciar filtros</button>
-      </details>
+      </div>
       <button class="lnk lnk-big" data-v="met" type="button">Texto de Metodologías →</button>
       <div class="foot">Fuente: REPDA. Se muestran los títulos de mayor volumen por uso, entidad y fuente. Los títulos que aparecen en las listas de agua superficial y subterránea se cuentan una sola vez en «Ambas».</div>
     </div>
@@ -435,9 +439,9 @@
   <section id="m-resumen"><h2>Resumen</h2>
    <p>El sitio combina dos tipos de visualización: los círculos de la portada, que comparan el volumen de agua concesionado para uso industrial y público urbano, y un mapa con las concesiones y la calidad del agua en los acuíferos Cuautitlán-Pachuca y Valle del Mezquital.</p>
    <div class="tw"><table><thead><tr><th>Visualización</th><th>Datos</th><th>Qué se muestra</th></tr></thead><tbody>
-    <tr><td>Círculos de la portada</td><td>REPDA, dos archivos CSV (superficial y subterráneo), Hidalgo y Estado de México, títulos registrados entre 1995 y 2026</td><td>80 registros: los títulos de mayor volumen por entidad, uso y fuente</td></tr>
-    <tr><td>Mapa: concesiones, volumen e industrial vs. público urbano</td><td>Concesiones del REPDA dentro de los dos acuíferos (mapa original del proyecto), con coordenadas de Agua para Todos</td><td>1,800 de 14,857 registros de Hidalgo y Estado de México, con títulos registrados hasta febrero de 2019</td></tr>
-    <tr><td>Mapa: calidad del agua 2025</td><td>Dos archivos CSV de calidad del agua 2025: 608 sitios subterráneos y 1,043 superficiales en todo el país</td><td>76 sitios que caen dentro de los acuíferos (6 subterráneos y 70 superficiales)</td></tr>
+    <tr><td>Círculos de la portada</td><td>REPDA, dos archivos CSV (superficial y subterráneo), Hidalgo y Estado de México, títulos registrados entre 1995 y 2026.</td><td>80 registros: los títulos de mayor volumen por entidad, uso y fuente.</td></tr>
+    <tr><td>Mapa: concesiones, volumen e industrial vs. público urbano</td><td>Concesiones del REPDA dentro de los dos acuíferos (mapa original del proyecto), con coordenadas de Agua para Todos.</td><td>1,800 de 14,857 registros de Hidalgo y Estado de México, con títulos registrados hasta febrero de 2019: solo se muestran los que caen dentro de los acuíferos Cuautitlán-Pachuca y Valle del Mezquital.</td></tr>
+    <tr><td>Mapa: calidad del agua 2025</td><td>Dos archivos CSV de CONAGUA, de calidad del agua de 2025: 608 sitios subterráneos y 1,043 superficiales en todo el país.</td><td>76 sitios que caen dentro de los acuíferos (6 subterráneos y 70 superficiales).</td></tr>
    </tbody></table></div>
   </section>
 
@@ -461,14 +465,14 @@
 
   <section id="m-conc"><h2>Mapa: concesiones</h2>
    <p>Las vistas «Concesiones», «Volumen de agua» e «Industrial vs. público urbano» usan los registros del mapa original del proyecto: concesiones del REPDA ubicadas dentro de los acuíferos Cuautitlán-Pachuca y Valle del Mezquital. Según la nota del propio mapa, se muestran 1,800 de 14,857 registros de Hidalgo y Estado de México, con títulos registrados hasta febrero de 2019.</p>
-   <p>Los registros y sus coordenadas provienen de <a href="http://datos.aguaparatodos.org.mx/concesiones/" target="_blank" rel="noopener">Agua para Todos</a>. Se usaron porque ya traen las coordenadas listas; las descargas del REPDA no las incluyen.</p>
+   <p>Los registros y sus coordenadas provienen de <a href="http://datos.aguaparatodos.org.mx/concesiones/" target="_blank" rel="noopener">Agua para Todos</a>, una organización formada por pueblos originarios, comunidades con sistemas comunitarios de agua, organizaciones sociales, sindicatos, estudiantes e investigadores que defienden el derecho humano al agua. Estos datos se usaron porque ya traen las coordenadas listas; las descargas del REPDA no las incluyen.</p>
    <p>En «Concesiones» el color indica el uso del título. En «Volumen de agua» el tamaño de los puntos refleja el volumen anual concesionado (m³). El filtro por uso muestra u oculta cada categoría. Estas capas no se recalcularon para esta versión.</p>
    <p>Este corte es distinto al de los círculos de la portada, que llegan hasta 2026 e incluyen solo los títulos de mayor volumen. Por eso las dos visualizaciones no son directamente comparables.</p>
   </section>
 
   <section id="m-agua"><h2>Mapa: calidad del agua 2025</h2>
    <ul>
-    <li><b>Datos.</b> Dos archivos CSV de calidad del agua 2025: 608 sitios de monitoreo de agua subterránea y 1,043 de agua superficial, de todo el país (1,651 en total).</li>
+    <li><b>Datos.</b> Dos archivos CSV de CONAGUA, <a href="https://www.gob.mx/conagua/articulos/calidad-del-agua" target="_blank" rel="noopener">los cuales fueron publicados en un blog de la institución</a>, sobre la calidad del agua de 2025: 608 sitios de monitoreo de agua subterránea y 1,043 de agua superficial, de todo el país (1,651 en total).</li>
     <li><b>Semáforo.</b> Cada archivo incluye una clasificación tipo semáforo (verde, amarillo y rojo) y se usó tal cual. Los sitios sin clasificación se muestran como «Sin clasificar». En los datos, los sitios en verde no tienen contaminantes señalados; en amarillo y rojo, una columna indica cuáles son. Los 6 sitios subterráneos dentro de los acuíferos no traen semáforo en el archivo, por eso se ven en gris; cinco de ellos sí listan contaminantes en su ventana.</li>
     <li><b>Recorte espacial.</b> Se conservaron solo los sitios cuya coordenada cae dentro de los polígonos de los dos acuíferos del mapa (prueba de punto en polígono). De 1,651 sitios quedaron 76: 6 de agua subterránea y 70 de agua superficial. Los dos archivos aportan sitios: de los 608 subterráneos, 12 están en Hidalgo, Estado de México o Ciudad de México y 6 caen dentro de los acuíferos; de los 1,043 superficiales, 127 están en Hidalgo y Estado de México y 70 caen dentro.</li>
     <li><b>Resultado.</b> 4 en verde, 8 en amarillo, 58 en rojo y 6 sin clasificar.</li>
@@ -492,10 +496,10 @@
    <p>Las visualizaciones están en una sola página HTML. Los círculos se dibujan con D3.js y el mapa con MapLibre GL JS. La paleta, el trazo y la tipografía siguen el diseño del mapa.</p>
    <h3>Fuentes</h3>
    <ul>
-    <li>Registro Público de Derechos de Agua (REPDA): títulos de concesión superficiales y subterráneos de Hidalgo y Estado de México, 1995–2026 (archivos CSV del proyecto).</li>
+    <li><a href="https://app.conagua.gob.mx/ConsultaRepda.aspx" target="_blank" rel="noopener">Registro Público de Derechos de Agua (REPDA)</a>: títulos de concesión superficiales y subterráneos de Hidalgo y Estado de México, 1995–2026 (archivos CSV del proyecto).</li>
     <li>Agua para Todos, base de concesiones con coordenadas: <a href="http://datos.aguaparatodos.org.mx/concesiones/" target="_blank" rel="noopener">datos.aguaparatodos.org.mx/concesiones</a>. Se usó porque el REPDA no entrega coordenadas.</li>
-    <li>Calidad del agua subterránea 2025 y calidad del agua superficial 2025 (archivos CSV del proyecto).</li>
-    <li>Mapa original del proyecto: concesiones dentro de los acuíferos y polígonos de los acuíferos Cuautitlán-Pachuca y Valle del Mezquital.</li>
+    <li>Calidad del agua subterránea 2025 y calidad del agua superficial 2025 (archivos CSV de CONAGUA, <a href="https://www.gob.mx/conagua/articulos/calidad-del-agua" target="_blank" rel="noopener">publicados en un blog de la institución</a>).</li>
+    <li>Mapa original del proyecto: concesiones dentro de los acuíferos y polígonos de los acuíferos Cuautitlán-Pachuca y Valle del Mezquital. Los polígonos de los estados (Hidalgo y Estado de México) y de los acuíferos se obtuvieron y descargaron del <a href="https://www.inegi.org.mx/temas/mg/" target="_blank" rel="noopener">INEGI</a>.</li>
    </ul>
   </section>
   <div class="end"><button class="b" data-v="pk" type="button">← Volver al inicio</button><button class="b" data-v="map" type="button">Explora mapa →</button></div>
